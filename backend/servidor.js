@@ -19,6 +19,7 @@ const rutasFuncionarios = require('./rutas/funcionarios');
 const rutasEventos = require('./rutas/eventos');
 
 const publicadorEventos = require('./servicios/eventos');
+const consumidorEventos = require('./servicios/consumidorEventos');
 
 const {
     rutaNoEncontrada,
@@ -93,12 +94,13 @@ app.use(manejarError);
 // Servidor HTTP
 let servidor = null;
 
+// Iniciar servidor
 async function iniciarServidor() {
     try {
         // Verificar conexión con MySQL
         await verificarConexion();
 
-        // Iniciar servidor
+        // Iniciar servidor HTTP
         servidor = app.listen(PUERTO, () => {
             console.log('====================================');
             console.log('MS-Instituciones - CRM B2G');
@@ -107,12 +109,15 @@ async function iniciarServidor() {
             console.log('====================================');
         });
 
-        // Iniciar publicación automática de eventos
+        // Iniciar publicador de eventos
         publicadorEventos.iniciarPublicador();
 
         console.log(
             'Servicio de publicación automática iniciado.'
         );
+
+        // Iniciar consumidores RabbitMQ
+        await consumidorEventos.iniciarConsumidores();
 
     } catch (error) {
         console.error(
@@ -120,6 +125,7 @@ async function iniciarServidor() {
             error.message
         );
 
+        await detenerServidor();
         process.exit(1);
     }
 }
@@ -129,29 +135,40 @@ async function detenerServidor() {
     console.log('\nCerrando MS-Instituciones...');
 
     try {
+        await consumidorEventos.detenerConsumidores();
+
         await publicadorEventos.detenerPublicador();
 
         if (servidor) {
             await new Promise(resolve => {
                 servidor.close(resolve);
             });
+
+            servidor = null;
         }
 
-        console.log('Servidor detenido correctamente.');
-        process.exit(0);
+        console.log(
+            'Servidor detenido correctamente.'
+        );
 
     } catch (error) {
         console.error(
             'Error al cerrar el servidor:',
             error.message
         );
-
-        process.exit(1);
     }
 }
 
-process.on('SIGINT', detenerServidor);
-process.on('SIGTERM', detenerServidor);
+// Señales de cierre
+process.on('SIGINT', async () => {
+    await detenerServidor();
+    process.exit(0);
+});
+
+process.on('SIGTERM', async () => {
+    await detenerServidor();
+    process.exit(0);
+});
 
 // Iniciar aplicación
 iniciarServidor();

@@ -2,6 +2,9 @@
 const { randomUUID } = require('crypto');
 const { conexion } = require('../configuracion/conexion');
 
+const MAXIMO_INTENTOS = 5;
+
+// Crear un nuevo evento
 async function crear(cliente, datos) {
     const identificador = randomUUID();
 
@@ -45,6 +48,8 @@ async function crear(cliente, datos) {
     };
 }
 
+// Obtener eventos pendientes y errores que todavía
+// tengan intentos disponibles
 async function obtenerPendientes(limite = 20) {
     const cantidad = Math.min(
         100,
@@ -55,14 +60,16 @@ async function obtenerPendientes(limite = 20) {
         `SELECT *
          FROM eventos
          WHERE estado_envio IN ('Pendiente', 'Error')
+           AND intentos < ?
          ORDER BY id_evento ASC
          LIMIT ?`,
-        [cantidad]
+        [MAXIMO_INTENTOS, cantidad]
     );
 
     return filas;
 }
 
+// Marcar evento como publicado
 async function marcarPublicado(id) {
     await conexion.execute(
         `UPDATE eventos
@@ -76,6 +83,7 @@ async function marcarPublicado(id) {
     );
 }
 
+// Marcar evento con error
 async function marcarError(id, mensaje) {
     await conexion.execute(
         `UPDATE eventos
@@ -83,11 +91,17 @@ async function marcarError(id, mensaje) {
              intentos = intentos + 1,
              ultimo_error = ?
          WHERE id_evento = ?
-           AND estado_envio <> 'Publicado'`,
-        [String(mensaje).slice(0, 1000), id]
+           AND estado_envio <> 'Publicado'
+           AND intentos < ?`,
+        [
+            String(mensaje).slice(0, 1000),
+            id,
+            MAXIMO_INTENTOS
+        ]
     );
 }
 
+// Listar eventos con filtros
 async function listar(filtros = {}) {
     const condiciones = [];
     const parametros = [];
@@ -129,23 +143,34 @@ async function listar(filtros = {}) {
     return filas;
 }
 
+// Obtener estadísticas de eventos
 async function obtenerEstadisticas() {
     const [filas] = await conexion.execute(
         `SELECT
             COUNT(*) AS total,
+
             COUNT(
                 CASE WHEN estado_envio = 'Pendiente'
                 THEN 1 END
             ) AS pendientes,
+
             COUNT(
                 CASE WHEN estado_envio = 'Publicado'
                 THEN 1 END
             ) AS publicados,
+
             COUNT(
                 CASE WHEN estado_envio = 'Error'
                 THEN 1 END
-            ) AS errores
-         FROM eventos`
+            ) AS errores,
+
+            COUNT(
+                CASE WHEN intentos >= ?
+                THEN 1 END
+            ) AS intentos_agotados
+
+         FROM eventos`,
+        [MAXIMO_INTENTOS]
     );
 
     return filas[0];
