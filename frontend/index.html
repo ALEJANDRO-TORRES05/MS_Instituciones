@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | CRM B2G</title>
+
+    <link rel="stylesheet"
+          href="recursos/bootstrap/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="recursos/bootstrap/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="css/estilos.css">
+</head>
+
+<body class="pagina-login">
+
+    <main class="tarjeta-login">
+
+        <div class="logo-login">
+
+            <i class="bi bi-bank"
+               aria-hidden="true"></i>
+
+            <h1>CRM B2G</h1>
+
+            <p>Sistema de gestión institucional</p>
+
+        </div>
+
+        <div class="text-center mb-4">
+
+            <h2 class="h5 fw-semibold">
+                Iniciar sesión
+            </h2>
+
+            <p class="text-secondary">
+                Ingresa tus credenciales para continuar.
+            </p>
+
+        </div>
+
+        <div id="mensaje"
+             aria-live="polite"></div>
+
+        <form id="formulario-login">
+
+            <div class="mb-3">
+
+                <label for="usuario"
+                       class="form-label">
+                    Usuario
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-person"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Ingrese su usuario"
+                        autocomplete="username"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label for="contrasena"
+                       class="form-label">
+                    Contraseña
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-lock"></i>
+                    </span>
+
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Ingrese su contraseña"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        id="mostrar-contrasena"
+                        aria-label="Mostrar contraseña"
+                        aria-pressed="false">
+
+                        <i class="bi bi-eye"
+                           id="icono-contrasena"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary w-100"
+                id="btn-ingresar">
+
+                <i class="bi bi-box-arrow-in-right"></i>
+
+                Iniciar sesión
+
+            </button>
+
+        </form>
+
+        <hr class="my-4">
+
+        <footer class="text-center text-secondary">
+
+            <small>
+                MS-Instituciones
+            </small>
+
+            <br>
+
+            <small>
+                Sistema CRM B2G | Versión 1.0.0
+            </small>
+
+        </footer>
+
+    </main>
+
+    <script src="recursos/bootstrap/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/principal.js"></script>
+
+    <script src="js/autenticacion.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Instituciones | CRM B2G</title>
+
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+
+    <div class="fondo-menu" id="fondo-menu"></div>
+
+    <div class="contenido-principal">
+
+        <header class="barra-superior" id="barra-superior"></header>
+
+        <main class="area-contenido">
+
+            <section class="encabezado-pagina">
+                <div>
+                    <h1>Instituciones</h1>
+                    <p>Consulta, busca y administra las instituciones registradas en el sistema.</p>
+                </div>
+
+                <a href="registrar.html" class="btn btn-primary" id="btn-registrar">
+                    <i class="bi bi-plus-circle"></i>
+                    Registrar institución
+                </a>
+            </section>
+
+            <div id="mensaje" aria-live="polite"></div>
+
+            <!-- Indicadores -->
+            <section class="row g-3 mb-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Total instituciones</p>
+                                <h3 id="total-instituciones">—</h3>
+                            </div>
+                            <i class="bi bi-buildings"></i>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica verde">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Activas</p>
+                                <h3 id="total-activas">—</h3>
+                            </div>
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica amarilla">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Pendientes</p>
+                                <h3 id="total-pendientes">—</h3>
+                            </div>
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica gris">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Inactivas</p>
+                                <h3 id="total-inactivas">—</h3>
+                            </div>
+                            <i class="bi bi-slash-circle"></i>
+                        </div>
+                    </article>
+                </div>
+
+            </section>
+
+            <!-- Búsqueda y filtros -->
+            <section class="tarjeta">
+
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                    <h2 class="mb-0">
+                        <i class="bi bi-funnel me-2"></i>
+                        Buscar instituciones
+                    </h2>
+
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-limpiar">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Limpiar filtros
+                    </button>
+                </div>
+
+                <form id="form-filtros">
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-lg-4">
+                            <label for="buscar" class="form-label">
+                                Nombre, NIT o ubicación
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input
+                                    type="search"
+                                    class="form-control"
+                                    id="buscar"
+                                    name="buscar"
+                                    maxlength="150"
+                                    placeholder="Escribe para buscar...">
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-2">
+                            <label for="filtro-tipo" class="form-label">Tipo</label>
+                            <select class="form-select" id="filtro-tipo">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-2">
+                            <label for="filtro-departamento" class="form-label">Departamento</label>
+                            <select class="form-select" id="filtro-departamento">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-2">
+                            <label for="filtro-municipio" class="form-label">Municipio</label>
+                            <select class="form-select" id="filtro-municipio">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-2">
+                            <label for="filtro-estado" class="form-label">Estado</label>
+                            <select class="form-select" id="filtro-estado">
+                                <option value="">Todos</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Activa">Activa</option>
+                                <option value="Inactiva">Inactiva</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-end">
+                            <button type="submit" class="btn btn-primary" id="btn-buscar">
+                                <i class="bi bi-search"></i>
+                                Aplicar filtros
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Tabla -->
+            <section class="tarjeta">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h2 class="mb-1">Listado de instituciones</h2>
+                        <p class="text-secondary mb-0" id="texto-resultados">
+                            Consultando registros...
+                        </p>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="limite" class="text-secondary">Mostrar</label>
+                        <select class="form-select form-select-sm" id="limite" style="width: 85px;">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Institución</th>
+                                <th>NIT</th>
+                                <th>Tipo</th>
+                                <th>Departamento</th>
+                                <th>Municipio</th>
+                                <th>Estado</th>
+                                <th>Registro</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-instituciones">
+                            <tr>
+                                <td colspan="9">
+                                    <div class="cargando">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Cargando...</span>
+                                        </div>
+                                        <p class="mt-2 mb-0">Consultando instituciones...</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="paginacion-contenedor">
+
+                    <span class="text-secondary" id="informacion-paginacion">
+                        Página 1
+                    </span>
+
+                    <nav aria-label="Paginación de instituciones">
+                        <ul class="pagination pagination-sm mb-0" id="controles-paginacion"></ul>
+                    </nav>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="recursos/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/principal.js"></script>
+    <script src="js/instituciones.js"></script>
+
+</body>
+</html>

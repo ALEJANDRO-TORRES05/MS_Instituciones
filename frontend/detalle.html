@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle de institución | CRM B2G</title>
+
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <style>
+        .ficha-contenedor {
+            margin-left: 270px;
+            min-height: 100vh;
+            background: #f0f4f8;
+        }
+
+        .ficha-contenido {
+            padding: 30px;
+        }
+
+        .ficha-panel {
+            background: #fff;
+            border: 1px solid #dee5ec;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 24px;
+        }
+
+        .ficha-panel h5 {
+            color: #142d45;
+            font-weight: 600;
+        }
+
+        .dato-etiqueta {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .dato-valor {
+            color: #142d45;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 991px) {
+            .ficha-contenedor {
+                margin-left: 0;
+            }
+
+            .ficha-contenido {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="fondo-menu" class="fondo-menu"></div>
+
+    <aside id="menu-lateral" class="menu-lateral"></aside>
+
+    <main class="ficha-contenedor">
+
+        <header id="barra-superior" class="barra-superior"></header>
+
+        <div class="ficha-contenido">
+
+            <div class="mb-4">
+
+                <a href="instituciones.html"
+                   class="btn btn-outline-secondary mb-3">
+                    <i class="bi bi-arrow-left"></i>
+                    Volver a instituciones
+                </a>
+
+                <h2 class="fw-bold">Detalle de institución</h2>
+
+                <p class="text-secondary">
+                    Consulta la información institucional,
+                    el contacto vigente y su historial.
+                </p>
+
+            </div>
+
+            <div id="mensaje" class="alert d-none" role="alert"></div>
+
+            <div id="cargando" class="text-center py-5">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-3">Consultando institución...</p>
+            </div>
+
+            <div id="contenido-detalle" class="d-none">
+
+                <!-- Encabezado institucional -->
+
+                <section class="ficha-panel">
+
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+
+                        <div class="bg-primary-subtle text-primary rounded-3 p-3">
+                            <i class="bi bi-buildings fs-1"></i>
+                        </div>
+
+                        <div class="flex-grow-1">
+
+                            <h3 id="nombre-institucion"
+                                class="fw-bold mb-1"></h3>
+
+                            <p id="ubicacion-institucion"
+                               class="text-secondary mb-0"></p>
+
+                        </div>
+
+                        <span id="estado-institucion"
+                              class="badge fs-6"></span>
+
+                    </div>
+
+                </section>
+
+                <!-- Información general -->
+
+                <section class="ficha-panel">
+
+                    <h5 class="mb-4">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Información general
+                    </h5>
+
+                    <div id="datos-institucion"
+                         class="row g-4"></div>
+
+                </section>
+
+                <!-- Contacto vigente -->
+
+                <section class="ficha-panel">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                        <h5 class="mb-0">
+                            <i class="bi bi-person-vcard me-2"></i>
+                            Funcionario de contacto vigente
+                        </h5>
+
+                        <a id="btn-gestionar-contacto"
+                           class="btn btn-primary d-none"
+                           href="funcionarios.html">
+
+                            <i class="bi bi-person-plus me-1"></i>
+
+                            <span id="texto-boton-contacto">
+                                Gestionar contacto
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                    <div id="datos-contacto"></div>
+
+                </section>
+
+                <!-- Historial -->
+
+                <section class="ficha-panel" id="panel-historial">
+
+                    <h5 class="mb-2">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Historial de funcionarios
+                    </h5>
+
+                    <p class="text-secondary">
+                        Registro de los cambios de contacto de la institución.
+                    </p>
+
+                    <div id="historial-vacio"
+                         class="alert alert-light border d-none">
+                        No existen cambios de contacto registrados.
+                    </div>
+
+                    <div id="tabla-historial"
+                         class="table-responsive d-none">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Funcionario anterior</th>
+                                    <th>Nuevo funcionario</th>
+                                    <th>Fecha de cambio</th>
+                                    <th>Motivo</th>
+                                    <th>Realizado por</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cuerpo-historial"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="recursos/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/principal.js"></script>
+    <script src="js/detalle.js"></script>
+
+</body>
+</html>

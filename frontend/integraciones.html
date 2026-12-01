@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integraciones | CRM B2G</title>
+
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="fondo-menu" id="fondo-menu"></div>
+
+    <div class="contenido-principal">
+
+        <header class="barra-superior" id="barra-superior"></header>
+
+        <main class="area-contenido">
+
+            <section class="encabezado-pagina">
+                <div>
+                    <h1>Integraciones</h1>
+                    <p>Consulta el estado de los eventos de comunicación entre microservicios.</p>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="btn-actualizar">
+                    <i class="bi bi-arrow-clockwise me-1"></i>
+                    Actualizar
+                </button>
+            </section>
+
+            <div id="mensaje" aria-live="polite"></div>
+
+            <section class="row g-3 mb-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Total de eventos</p>
+                                <h3 id="total-eventos">—</h3>
+                            </div>
+                            <i class="bi bi-diagram-3"></i>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica verde">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Publicados</p>
+                                <h3 id="eventos-publicados">—</h3>
+                            </div>
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica amarilla">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Pendientes</p>
+                                <h3 id="eventos-pendientes">—</h3>
+                            </div>
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="tarjeta-estadistica gris">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p>Con errores</p>
+                                <h3 id="eventos-error">—</h3>
+                            </div>
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                    </article>
+                </div>
+
+            </section>
+
+            <section class="tarjeta">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h2 class="mb-1">
+                            <i class="bi bi-funnel me-2"></i>
+                            Consultar eventos
+                        </h2>
+                        <p class="text-secondary mb-0">
+                            Filtra los eventos por tipo y estado de envío.
+                        </p>
+                    </div>
+
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-limpiar">
+                        <i class="bi bi-eraser me-1"></i>
+                        Limpiar filtros
+                    </button>
+                </div>
+
+                <form id="form-filtros">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            <label for="filtro-tipo" class="form-label">
+                                Tipo de evento
+                            </label>
+
+                            <select id="filtro-tipo" class="form-select">
+                                <option value="">Todos los eventos</option>
+                                <option value="INSTITUCION_ACTIVA">Institución activa</option>
+                                <option value="CONTACTO_CAMBIADO">Contacto cambiado</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="filtro-estado" class="form-label">
+                                Estado de envío
+                            </label>
+
+                            <select id="filtro-estado" class="form-select">
+                                <option value="">Todos los estados</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Publicado">Publicado</option>
+                                <option value="Error">Error</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-search me-1"></i>
+                                Buscar eventos
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h3 class="mb-0">Registro de eventos</h3>
+                    <span class="text-secondary small" id="cantidad-eventos">
+                        Consultando registros...
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Institución</th>
+                                <th>Tipo de evento</th>
+                                <th>Estado</th>
+                                <th>Intentos</th>
+                                <th>Fecha de creación</th>
+                                <th>Fecha de envío</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabla-eventos">
+                            <tr>
+                                <td colspan="7" class="text-center py-4">
+                                    <div class="spinner-border text-primary"></div>
+                                    <p class="mt-2 mb-0">Consultando eventos...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="recursos/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/principal.js"></script>
+    <script src="js/integraciones.js"></script>
+
+</body>
+</html>

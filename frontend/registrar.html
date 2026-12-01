@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar institución | CRM B2G</title>
+
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="recursos/bootstrap/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <aside class="menu-lateral" id="menu-lateral"></aside>
+    <div class="fondo-menu" id="fondo-menu"></div>
+
+    <div class="contenido-principal">
+        <header class="barra-superior" id="barra-superior"></header>
+
+        <main class="area-contenido">
+
+            <section class="encabezado-pagina">
+                <div>
+                    <h1>Registrar institución</h1>
+                    <p>Ingresa la información de una nueva institución en el sistema.</p>
+                </div>
+
+                <a href="instituciones.html" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i>
+                    Volver a instituciones
+                </a>
+            </section>
+
+            <div id="mensaje" aria-live="polite"></div>
+
+            <section class="tarjeta">
+                <div class="mb-4">
+                    <h2>
+                        <i class="bi bi-building-add me-2"></i>
+                        Información institucional
+                    </h2>
+                    <p class="text-secondary mb-0">
+                        Los campos marcados con * son obligatorios.
+                        La institución quedará pendiente hasta registrar su primer funcionario de contacto.
+                    </p>
+                </div>
+
+                <form id="form-registro" novalidate>
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label for="nombre" class="form-label">
+                                Nombre de la institución *
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="nombre"
+                                name="nombre"
+                                minlength="3"
+                                maxlength="200"
+                                placeholder="Nombre completo de la institución"
+                                required>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="nit" class="form-label">NIT</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="nit"
+                                name="nit"
+                                maxlength="20"
+                                placeholder="Ej. 900123456-1"
+                                pattern="[0-9-]{5,20}">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="tipo" class="form-label">
+                                Tipo de institución *
+                            </label>
+                            <select class="form-select" id="tipo" name="tipo" required>
+                                <option value="">Seleccione el tipo</option>
+                                <option value="Alcaldía">Alcaldía</option>
+                                <option value="Gobernación">Gobernación</option>
+                                <option value="Entidad pública">Entidad pública</option>
+                                <option value="Institución educativa">Institución educativa</option>
+                                <option value="Hospital">Hospital</option>
+                                <option value="Empresa pública">Empresa pública</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="departamento" class="form-label">
+                                Departamento *
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="departamento"
+                                name="departamento"
+                                maxlength="100"
+                                placeholder="Departamento"
+                                required>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="municipio" class="form-label">
+                                Municipio *
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="municipio"
+                                name="municipio"
+                                maxlength="100"
+                                placeholder="Municipio"
+                                required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="direccion" class="form-label">Dirección</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="direccion"
+                                name="direccion"
+                                maxlength="250"
+                                placeholder="Dirección de la institución">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="telefono" class="form-label">
+                                Teléfono institucional
+                            </label>
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="telefono"
+                                name="telefono"
+                                maxlength="30"
+                                pattern="[0-9+() -]{7,30}"
+                                placeholder="Número de contacto">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="correo" class="form-label">
+                                Correo institucional
+                            </label>
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="correo"
+                                name="correo"
+                                maxlength="150"
+                                placeholder="correo@institucion.gov.co">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="sitio_web" class="form-label">
+                                Sitio web
+                            </label>
+                            <input
+                                type="url"
+                                class="form-control"
+                                id="sitio_web"
+                                name="sitio_web"
+                                maxlength="250"
+                                placeholder="https://www.institucion.gov.co">
+                            <small class="text-secondary">
+                                Incluye http:// o https://
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-end gap-2 flex-wrap">
+                        <button type="reset" class="btn btn-outline-secondary">
+                            <i class="bi bi-eraser me-1"></i>
+                            Limpiar
+                        </button>
+
+                        <button type="submit" class="btn btn-primary" id="btn-registrar">
+                            <i class="bi bi-check-circle me-1"></i>
+                            Registrar institución
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="recursos/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/principal.js"></script>
+    <script src="js/registrar.js"></script>
+</body>
+</html>
